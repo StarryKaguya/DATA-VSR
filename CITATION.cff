@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+type: software
+message: "If you use this repository, please cite the DATA-VSR paper."
+title: "DATA-VSR"
+license: Apache-2.0
+authors:
+  - family-names: He
+    given-names: Linfeng
+  - family-names: Liu
+    given-names: Meiqin
+  - family-names: Tang
+    given-names: Qi
+  - family-names: Yao
+    given-names: Chao
+  - family-names: Zhao
+    given-names: Yao
+preferred-citation:
+  type: conference-paper
+  authors:
+    - family-names: He
+      given-names: Linfeng
+    - family-names: Liu
+      given-names: Meiqin
+    - family-names: Tang
+      given-names: Qi
+    - family-names: Yao
+      given-names: Chao
+    - family-names: Zhao
+      given-names: Yao
+  title: "DATA-VSR: Dynamic Trajectory Attention and Texture Adaptive Rooter for Video Super-Resolution"
+  conference-name: "2025 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  year: 2025
+  doi: "10.1109/ICASSP49660.2025.10890509"
+

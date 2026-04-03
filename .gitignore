@@ -1,0 +1,83 @@
+# Default: ignore everything that is not part of the paper-core release.
+/*
+
+# Repository metadata
+!/.gitignore
+!/README.md
+!/README_CN.md
+!/CITATION.cff
+!/LICENSE.txt
+!/LICENSE/
+!/MANIFEST.in
+!/VERSION
+!/requirements.txt
+!/setup.py
+
+# Runtime source tree
+!/basicsr/
+
+# Public configs only
+!/options/
+/options/*
+!/options/train/
+/options/train/*
+!/options/train/RSTE-Net/
+/options/train/RSTE-Net/*
+!/options/train/RSTE-Net/train_RSTE_V2_REDS.yml
+!/options/train/RSTE-Net/train_RSTE_V2_Vimeo.yml
+!/options/test/
+/options/test/*
+!/options/test/RSTE-Net/
+/options/test/RSTE-Net/*
+!/options/test/RSTE-Net/test_RSTE_V2_REDS4.yml
+!/options/test/RSTE-Net/test_RSTE_V2_UDM10_BD.yml
+!/options/test/RSTE-Net/test_RSTE_V2_Vimeo90K.yml
+
+# Helper scripts only
+!/scripts/
+/scripts/*
+!/scripts/dist_train.sh
+!/scripts/dist_test.sh
+
+# Checkpoint placeholder docs only
+!/experiments/
+/experiments/*
+!/experiments/pretrained_models/
+/experiments/pretrained_models/*
+!/experiments/pretrained_models/DATA-VSR/
+/experiments/pretrained_models/DATA-VSR/*
+!/experiments/pretrained_models/DATA-VSR/README.md
+!/experiments/pretrained_models/flownet/
+/experiments/pretrained_models/flownet/*
+!/experiments/pretrained_models/flownet/README.md
+
+# Ignore generated and local artifacts inside tracked directories
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.eggs/
+.ipynb_checkpoints/
+*.ipynb
+*.pth
+*.state
+*.log
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.zip
+*.html
+*.DS_Store
+
+# Local environment and editor files
+.env
+.venv
+env/
+venv/
+ENV/
+.idea/
+.vscode/
+.mypy_cache/
+.pytest_cache/
+

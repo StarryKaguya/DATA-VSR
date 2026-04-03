@@ -1,0 +1,49 @@
+name : RSTE_V2_Vimeo90K_BI
+model_type: VideoRecurrentModel
+scale: 4
+num_gpu: auto
+manual_seed: 0
+
+datasets:
+  test_1:
+    name: Vimeo90K
+    type: VideoTestVimeo90KDataset
+    dataroot_gt: datasets/Viemo90K/vimeo_septuplet/GT
+    dataroot_lq: datasets/Viemo90K/vimeo_septuplet/BIx4
+    meta_info_file: basicsr/data/meta_info/meta_info_Vimeo90K_test_GT.txt
+    cache_data: false
+    io_backend:
+      type: disk
+    num_frame: 7
+
+network_g:
+  type: RSTE_V2
+  num_feat: 64
+  shallow_num_block: 5
+  ltam_num_block: 5
+  sen_num_block: 20
+  cab_scale: 0.1
+  stride : 4
+  spynet_path: experiments/pretrained_models/flownet/spynet_sintel_final-3d2a1287.pth
+
+# path
+path:
+  pretrain_network_g: experiments/pretrained_models/DATA-VSR/RSTE_V2_Vimeo_BI.pth
+  strict_load_g: true
+
+# validation settings
+val:
+  save_img: False
+  suffix: ~  # add suffix to saved images, if None, use exp name
+  center_frame_only: true
+  flip_seq: true
+  suffix: ~
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: True
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: True

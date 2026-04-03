@@ -1,0 +1,45 @@
+name: RSTE_V2_UDM10_BD
+model_type: VideoRecurrentModel
+scale: 4
+num_gpu: auto  # set num_gpu: 0 for cpu mode
+manual_seed: 0
+
+datasets:
+  test_1:
+    name: UDM10
+    type: VideoRecurrentTestDataset
+    dataroot_lq: datasets/UDM10/data/UDM10/BDx4
+    dataroot_gt: datasets/UDM10/data/UDM10/GT
+    io_backend:
+      type: disk
+    cache_data: true
+    num_frame: -1
+
+network_g:
+  type: RSTE_V2
+  num_feat: 64
+  shallow_num_block: 5
+  ltam_num_block: 5
+  sen_num_block: 20
+  cab_scale: 0.1
+  stride : 4
+  spynet_path: experiments/pretrained_models/flownet/spynet_sintel_final-3d2a1287.pth
+
+# path
+path:
+  pretrain_network_g: experiments/pretrained_models/DATA-VSR/RSTE_V2_Vimeo_BD.pth
+  strict_load_g: true
+
+# validation settings
+val:
+  save_img: True
+  suffix: ~ # add suffix to saved images, if None, use exp name
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: True
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel: True

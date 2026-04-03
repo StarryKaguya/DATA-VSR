@@ -1,0 +1,123 @@
+name: RSTE_V2_REDS_Finetune_2
+model_type: RSTE_Model
+scale: 4
+num_gpu: auto  # official: 8 GPUs
+manual_seed: 0
+find_unused_parameters: false
+use_static_graph: True
+
+# dataset and data loader settings
+datasets:
+  train:
+    name: REDS
+    type: REDSRecurrentDataset
+    dataroot_gt: datasets/REDS/train/train_sharp_with_val.lmdb
+    dataroot_lq: datasets/REDS/train/train_sharp_bicubic_with_val.lmdb
+    meta_info_file: basicsr/data/meta_info/meta_info_REDS_GT.txt
+    val_partition: REDS4
+    test_mode: False
+    io_backend:
+      type: lmdb
+
+    num_frame: 30
+    gt_size: 256
+    interval_list: [1]
+    random_reverse: false
+    use_hflip: true
+    use_rot: true
+
+    # data loader
+    num_worker_per_gpu: 2
+    batch_size_per_gpu: 1
+    dataset_enlarge_ratio: 1
+    prefetch_mode: ~
+    #num_prefetch_queue: 4
+    #pin_memory: True
+
+  val:
+    name: REDS4
+    type: VideoRecurrentTestDataset
+    dataroot_lq: datasets/REDS/train/train_sharp_bicubic/X4
+    dataroot_gt: datasets/REDS/train/train_sharp
+    meta_info_file: basicsr/data/meta_info/meta_info_REDS4_test_GT.txt
+    cache_data: true
+    io_backend:
+      type: disk
+
+    num_frame: -1  # not needed
+
+network_g:
+  type: RSTE_V2
+  num_feat: 64
+  shallow_num_block: 5
+  ltam_num_block: 5
+  sen_num_block: 20
+  cab_scale: 0.1
+  stride : 4
+  spynet_path: experiments/pretrained_models/flownet/spynet_sintel_final-3d2a1287.pth
+
+# path
+path:
+  pretrain_network_g: experiments/pretrained_models/DATA-VSR/RSTE_V2_Start.pth
+  strict_load_g: true
+  resume_state: ~
+
+# training settings
+train:
+  ema_decay: 0.999
+  optim_g:
+    type: Adam
+    lr: !!float 5e-6 #4gpu
+    weight_decay: 0
+    betas: [0.9, 0.99]
+
+  scheduler:
+    type: CosineAnnealingRestartLR
+    periods: [100000]
+    restart_weights: [1]
+    eta_min: !!float 1e-7
+
+  total_iter: 100000
+  warmup_iter: -1  # no warm up
+  fix_flow: 0
+  flow_lr_mul: 0.125
+
+  # losses
+  pixel_opt:
+    type: CharbonnierLoss
+    loss_weight: 1.0
+    reduction: mean
+
+  sparsity_target:
+    type: SparsityLoss
+
+# validation settings
+val:
+  val_freq: !!float 100000
+  save_img: false
+
+  metrics:
+    psnr: # metric name, can be arbitrary
+      type: calculate_psnr
+      crop_border: 0
+      test_y_channel: false
+    ssim:
+      type: calculate_ssim
+      crop_border: 0
+      test_y_channel : false
+
+# logging settings
+logger:
+  print_freq: 100
+  save_checkpoint_freq: !!float 1000
+  use_tb_logger: false
+  wandb:
+    project: ~
+    resume_id: ~
+
+# dist training settings
+dist_params:
+  backend: nccl
+  port: 29504
+
+find_unused_parameters: true
